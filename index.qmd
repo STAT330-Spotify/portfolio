@@ -46,18 +46,12 @@ options(scipen = 999)
 summary(baseline_mod)
 ```
 
-```{r}
-corrplot::corrplot(cor(spotify_data |> dplyr::select(-popularity) |> dplyr::select(where(is.numeric))), type = "upper", tl.col = "black")
-```
 
 ## Going beyond the baseline
-
-**Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
 
 ### 1: LASSO
 ### What predictors actually contribute to the popularity rating?
 
-**Present one method and its most useful evidence.**
 **Because there are so many predictors and factors in our model, we will use LASSO in determining which model will be most useful in prediction of popularity while still being simple and interpretable.**
 
 ```{r}
@@ -80,7 +74,6 @@ lasso_coeffs
 
 ### Checking LINE Assumptions, how can we adjust to the fact that we fail most of our assumptions. The duration predictor is not linear, our data is not normal, and the variances are not equal. 
 
-**Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.**
 ```{r}
 selected_vars <- rownames(lasso_coeffs)[
   lasso_coeffs[, 1] != 0
@@ -136,7 +129,6 @@ car::avPlot(lasso_selected_mod, variable = "duration_s")
 plot(lasso_selected_mod, which = 2)
 #equal variance
 lmtest::bptest(lasso_selected_mod)
-plot(lasso_selected_mod, which = 1)
 ```
 
 ```{r}
@@ -229,7 +221,7 @@ Details are in the [AI-use record](ai-use.qmd).
 
 ## Data and code
 
-- **Data:** Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.
-- **Repository:** Replace with your repository URL.
+- **Data:** https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset
+- **Repository:** https://github.com/STAT330-Spotify/portfolio
 - [AI-use record](ai-use.qmd)
-- **Other sources:** Cite package documentation, articles, code, and other sources that materially informed the work.
+- **Other sources:**

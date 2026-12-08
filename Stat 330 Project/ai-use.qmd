@@ -31,11 +31,11 @@ Paste the exact prompts that shaped the extension. Include the customized extens
 
 ## Independent verification
 
-> For our independent verification, we will manually calcuate the RMSE and MAE. We will then compare these values to what our random forest model's predictions give us.
+> For our independent verification, we will manually calculate the RMSE and MAE. We will then compare these values to what our random forest model's predictions give us.
 
 > For our second verification, we will verify that the random forest model's stored predictions are equal to manual predictions using basic R functions.
 
-1. **Check and result:** 
+1. **Check and result:**
 ```{r}
 # use actual and rf_results from Random Forest code in the index
 load("spotify_models.RData")

@@ -16,34 +16,105 @@ We will look at 114,000 individual Spotify music tracks on a dataset found on ka
 
 ## What the baseline shows
 
-**Describe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.**
+**Our Baseline model is a linear model with predictors being `duration_s`, `explicit`, `key`, `tempo`, `track_genre`, and `time_signature`**
 
 ```{r}
-# Load packages and data, document preparation, and fit the baseline.
+# Load packages and data
+library(tidyverse)
+library(ggplot2)
+library(glmnet)
+spotify_data <- read_csv("../spotify_data.csv")
+
+# document preparation, and fit the baseline.
+spotify_data <- spotify_data |>
+  mutate(
+    explicit = factor(explicit, levels = c(FALSE, TRUE)),
+    key = factor(key),
+    track_genre = factor(track_genre),
+    time_signature = factor(time_signature),
+    duration_s = duration_ms / 1000
+  ) |>
+  select(-duration_ms)
+
+baseline_mod <- lm(
+  popularity ~ duration_s + explicit + key + tempo +
+    track_genre + time_signature,
+  data = spotify_data
+)
+
+options(scipen = 999)
+summary(baseline_mod)
 ```
 
 ```{r}
-# Show a primary figure or table only if it helps answer the question.
+corrplot::corrplot(cor(spotify_data |> dplyr::select(-popularity) |> dplyr::select(where(is.numeric))), type = "upper", tl.col = "black")
 ```
 
 ## Going beyond the baseline
 
 **Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
 
-### Replace with a question or finding
+### 1: LASSO
+### What predictors actually contribute to the popularity rating?
 
 **Present one method and its most useful evidence.**
+**Because there are so many predictors and factors in our model, we will use LASSO in determining which model will be most useful in prediction of popularity while still being simple and interpretable.**
 
 ```{r}
-# Analysis code for this part.
+spotify_x <- model.matrix(popularity ~ duration_s + explicit + key + tempo + track_genre + time_signature, data = spotify_data)[,-1]
+spotify_y <- spotify_data$popularity
+
+set.seed(12032026)
+spotify_lasso_cv <- cv.glmnet(
+      x = spotify_x,
+      y = spotify_y,
+      family = "gaussian",
+      time.measure = "mse",
+      nfolds = 10,
+      alpha = 1
+    )
+
+lasso_coeffs <- as.matrix(coef(spotify_lasso_cv, s = "lambda.1se"))
+lasso_coeffs
 ```
 
-### Replace with another question or finding
+### Checking LINE Assumptions, how can we adjust to the fact that we fail most of our assumptions. The duration predictor is not linear, our data is not normal, and the variances are not equal. 
 
 **Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.**
+```{r}
+selected_vars <- rownames(lasso_coeffs)[
+  lasso_coeffs[, 1] != 0
+]
+
+selected_vars <- setdiff(selected_vars, "(Intercept)")
+
+x_selected <- as.data.frame(
+  spotify_x[, selected_vars, drop = FALSE]
+)
+
+lasso_selected_mod <- lm(spotify_y ~ ., data = x_selected)
+
+summary(lasso_selected_mod)
+```
 
 ```{r}
-# Analysis code for this part.
+#linearity
+car::avPlot(lasso_selected_mod, variable = "duration_s")
+#normality
+plot(lasso_selected_mod, which = 2)
+#equal variance
+lmtest::bptest(lasso_selected_mod)
+plot(lasso_selected_mod, which = 1)
+```
+
+```{r}
+spotify_clean <- spotify_data |>
+  filter(duration_s > 0)
+
+mod_log <- lm(popularity ~ log(duration_s) + explicit + key + tempo + track_genre + time_signature, data = spotify_clean)
+
+car::avPlot(mod_log, variable = "log(duration_s)")
+plot(mod_log, which = 1)
 ```
 
 ## A new direction with AI

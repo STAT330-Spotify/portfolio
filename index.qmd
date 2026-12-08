@@ -98,6 +98,38 @@ summary(lasso_selected_mod)
 ```
 
 ```{r}
+#find RMSE for LASSO
+spotify_data_lasso <- data.frame(
+  popularity = as.numeric(spotify_y),
+  spotify_x,
+  check.names = FALSE
+)
+
+train_index <- sample(
+  seq_len(nrow(spotify_data_lasso)),
+  size = floor(0.8 * nrow(spotify_data_lasso))
+)
+
+spotify_train <- spotify_data_lasso[train_index, ]
+spotify_test <- spotify_data_lasso[-train_index, ]
+
+lasso_selected_mod <- lm(
+  popularity ~ .,
+  data = spotify_train[, c("popularity", selected_vars), drop = FALSE]
+)
+
+lasso_predictions <- predict(
+  lasso_selected_mod,
+  newdata = spotify_test[, selected_vars, drop = FALSE]
+)
+
+lasso_rmse <- sqrt(mean(
+  (spotify_test$popularity - lasso_predictions)^2
+))
+
+lasso_rmse
+```
+```{r}
 #linearity
 car::avPlot(lasso_selected_mod, variable = "duration_s")
 #normality
@@ -122,9 +154,73 @@ plot(mod_log, which = 1)
 **Based on the analysis that we have already completed, we wanted to find a way that would still predict well even when we are not meeting many of the assumptions that we have discussed in class. For example, many of our predictors are not linear, our data is not normal, and the residuals are not equal. After discussing with AI and looking at several options including a Decision Trees, Gradient Boosting, and Generalized Additive Models, we decided to move forward with modeling our data using Random Forest Regression. Random Forest Regression does not require normally distributed data or equal variance. It works similarly to CV where it splits our data into training and testing data, but the way it trains the model is different. It splits the data into different groups and natural splits in the predictors. It keeps splitting into smaller and smaller groups until it meets the specified critierion. It builds hundreds of trees like this and then combines their predictions. We hope to improve predictive accuracy compared to our previous regression models.**
 
 ```{r}
-# Implement the verified extension or show its most useful result.
+#prepare the data 
+library(tidyverse)
+library(tidymodels)
+library(ranger)
+
+spotify_rf_data <- spotify_data |>
+  select(popularity, duration_s, explicit, key,
+         tempo, track_genre, time_signature) |>
+  drop_na() |>
+  mutate(
+    explicit = as.factor(explicit),
+    key = as.factor(key),
+    track_genre = as.factor(track_genre),
+    time_signature = as.factor(time_signature)
+  )
+
+  #split the data
+
+  set.seed(123)
+
+spotify_split <- initial_split(
+  spotify_rf_data,
+  prop = 0.8,
+  strata = popularity
+)
+
+train_data <- training(spotify_split)
+test_data <- testing(spotify_split)
+
+#build the random forest
+spotify_rf <- ranger(
+  popularity ~ .,
+  data = train_data,
+  num.trees = 500,
+  mtry = 2,
+  min.node.size = 5,
+  importance = "permutation"
+)
+
+#make predictions
+rf_predictions <- predict(
+  spotify_rf,
+  data = test_data
+)$predictions
+
+#evaluate the model
+rf_results <- tibble(
+  actual = test_data$popularity,
+  predicted = rf_predictions
+)
+
+rf_results |>
+  metrics(truth = actual, estimate = predicted)
 ```
 
+```{r}
+save(
+  spotify_data,
+  spotify_rf,
+  train_data,
+  test_data,
+  rf_predictions,
+  rf_results,
+  actual,
+  file = "spotify_models.RData"
+)
+```
 Details are in the [AI-use record](ai-use.qmd).
 
 ## What this means

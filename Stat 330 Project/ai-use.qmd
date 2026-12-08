@@ -616,9 +616,9 @@ F-statistic: 299.7 on 131 and 113868 DF,  p-value: < 2.2e-16. I found this limit
 
 ## Independent verification
 
-> For our independent verification, we plan to compare our linear model to a non-linear model. We will see if using a non-linear model will improve the adj. R^2 value.
+> For our independent verification, we will manually calculate the RMSE and MAE. We will then compare these values to what our random forest model's predictions give us.
 
-> For our second verification, we plan to run cross-validation to compare the prediction accuracy for both the linear model and the non-linear model.
+> For our second verification, we will verify that the random forest model's stored predictions are equal to manual predictions using basic R functions. 
 
 1. **Check and result:** Replace with an official source, diagnostic, simulation, manual calculation, comparison with a known method, or another suitable check.
 2. **Check and result:** Replace with a different check and what you learned.

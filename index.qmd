@@ -119,7 +119,7 @@ plot(mod_log, which = 1)
 
 ## A new direction with AI
 
-**Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.**
+**Based on the analysis that we have already completed, we wanted to find a way that would still predict well even when we are not meeting many of the assumptions that we have discussed in class. For example, many of our predictors are not linear, our data is not normal, and the residuals are not equal. After discussing with AI and looking at several options including a Decision Trees, Gradient Boosting, and Generalized Additive Models, we decided to move forward with modeling our data using Random Forest Regression. Random Forest Regression does not require normally distributed data or equal variance. It works similarly to CV where it splits our data into training and testing data, but the way it trains the model is different. It splits the data into different groups and natural splits in the predictors. It keeps splitting into smaller and smaller groups until it meets the specified critierion. It builds hundreds of trees like this and then combines their predictions. We hope to improve predictive accuracy compared to our previous regression models.**
 
 ```{r}
 # Implement the verified extension or show its most useful result.

@@ -46,9 +46,6 @@ options(scipen = 999)
 summary(baseline_mod)
 ```
 
-```{r}
-corrplot::corrplot(cor(spotify_data |> dplyr::select(-popularity) |> dplyr::select(where(is.numeric))), type = "upper", tl.col = "black")
-```
 
 ## Going beyond the baseline
 
@@ -104,7 +101,6 @@ car::avPlot(lasso_selected_mod, variable = "duration_s")
 plot(lasso_selected_mod, which = 2)
 #equal variance
 lmtest::bptest(lasso_selected_mod)
-plot(lasso_selected_mod, which = 1)
 ```
 
 ```{r}

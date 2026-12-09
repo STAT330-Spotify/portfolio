@@ -2647,12 +2647,11 @@ vertical-align: -.125em;
 <p><strong>AI system and date:</strong> ChatGPT 6.1-Sol 11/6/2026</p>
 <p><strong>Before using AI for the required extension, briefly state your question, course-based core model, baseline result, and the specific limitation or opportunity you wanted to address.</strong></p>
 <blockquote class="blockquote">
-<p>Our question is “What effects do various musical elements have on the popularity of a music track on Spotify?”. Our initial model is an additive linear model for the effects of certain predictors on a track’s popularity score. The predictors are song duration, key, tempo, whether or not the song is explicit, track genre, and time signature. The baseline result was extensive and found many significant predictors, but the adj. R^2 value was pretty low (0.25). We want to improve our model to get a higher adj. R^2 value and reduce the amount of predictors we have.</p>
+<p>Our question is “What effects do various musical elements have on the popularity of a music track on Spotify?”. Our initial model is an additive model for the effects of certain predictors on a track’s popularity score. The predictors are log transformed song duration, key, tempo, whether or not the song is explicit, track genre, and time signature. A limitation that we want to address is that our model violates a lot of the LINE assumptions. We want to find a way to have the model predict well despite that.</p>
 </blockquote>
 </section>
 <section id="substantive-prompts" class="level2">
 <h2 class="anchored" data-anchor-id="substantive-prompts">Substantive prompts</h2>
-<p>Paste the exact prompts that shaped the extension. Include the customized extension-selection prompt from the checkpoint and any important implementation follow-ups. Delete unused prompt blocks.</p>
 <blockquote class="blockquote">
 <p>we are working on a project for my stat 330 class and one predictor is not linear, our data is not normal, and the variances are not equal. The next step is to use AI to help us do something that we don’t know how to do / didnt learn in class. what are some ideas of what you can help us do to move our spotify prediction project in a new / better direction lets do random forest. Walk me through how random forest works conceptually in clear simple terms, and give me the corresponding code in R.</p>
 </blockquote>
@@ -2660,11 +2659,11 @@ vertical-align: -.125em;
 <section id="my-decisions" class="level2">
 <h2 class="anchored" data-anchor-id="my-decisions">My decisions</h2>
 <ul>
-<li><strong>Accepted:</strong> What useful advice did you use?</li>
-<li><strong>Changed:</strong> What did you adapt to fit your data or goals?</li>
-<li><strong>Rejected or corrected:</strong> What advice was unsuitable, unnecessary, or wrong?</li>
+<li><strong>Accepted:</strong> We accepted the suggestion to use a random forest, and the reasoning behind it.</li>
+<li><strong>Changed:</strong> We had to adapt the code that was suggested, including the number of trees and using R^2 traditional instead of correlation squared.</li>
+<li><strong>Rejected or corrected:</strong> It also suggested many other model types to address the violated assumptions that we decided to reject.</li>
 </ul>
-<p><strong>Connection to the final case study:</strong> Identify where the extension’s method and result appear on the final page and how they strengthen the course-based analysis.</p>
+<p><strong>Connection to the final case study:</strong> The random forest method provided by the extension allows us to better predict the popularity of songs without having to worry about the violated LINE assumptions. As a result, the random forest provides a lower RMSE and MAE. It also provides a higher R^2. All of these provide an improvement on the baseline course-based model we created.</p>
 </section>
 <section id="independent-verification" class="level2">
 <h2 class="anchored" data-anchor-id="independent-verification">Independent verification</h2>
@@ -2733,7 +2732,7 @@ vertical-align: -.125em;
 </div>
 </div>
 <ol start="2" type="1">
-<li><strong>Check and result:</strong> Replace with a different check and what you learned.</li>
+<li><strong>Check and result:</strong></li>
 </ol>
 <div class="cell">
 <details class="code-fold">
@@ -2760,11 +2759,11 @@ vertical-align: -.125em;
 </section>
 <section id="remaining-limitation" class="level2">
 <h2 class="anchored" data-anchor-id="remaining-limitation">Remaining limitation</h2>
-<p><strong>State one important uncertainty, failure mode, or limitation that remains.</strong></p>
+<p><strong>State one important uncertainty, failure mode, or limitation that remains.</strong> One important limitation that still remains is interpretability. Although using a random forest improves our metrics and helps with the violated assumptions, it is much less interpretable. The direction and size of each predictor’s effect on popularity is not clearly described.</p>
 </section>
 <section id="other-ai-use-if-any" class="level2">
 <h2 class="anchored" data-anchor-id="other-ai-use-if-any">Other AI use, if any</h2>
-<p><strong>Briefly disclose earlier debugging, proofreading, or other AI assistance. Write “None” if there was no other use.</strong></p>
+<p><strong>Briefly disclose earlier debugging, proofreading, or other AI assistance. Write “None” if there was no other use.</strong> AI was used to debug code, as well as to better explain certain concepts beyond the scope of class.</p>
 
 
 </section>

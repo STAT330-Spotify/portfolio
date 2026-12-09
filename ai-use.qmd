@@ -33,7 +33,7 @@ Paste the exact prompts that shaped the extension. Include the customized extens
 
 > For our independent verification, we will manually calcuate the RMSE and MAE. We will then compare these values to what our random forest model's predictions give us.
 
-> For our second verification, we will verify that the random forest model's stored predictions are equal to manual predictions using basic R functions.
+> For our second verification, we will manually calculate R^2. We will compare the manual R^2 to the metrics that were given from the random forest. 
 
 1. **Check and result:** 
 ```{r}
@@ -42,17 +42,25 @@ load("spotify_models.RData")
 
 rmse_manual <- sqrt(mean((actual - rf_predictions)^2))
 round(rmse_manual, 1)
-rf_results[1, ]
+rf_metrics[1, ]
 
 mae_manual <- mean(abs(actual - rf_predictions))
 round(mae_manual, 1)
-rf_results[3, ]
+rf_metrics[3, ]
 
 ```
 
 2. **Check and result:** Replace with a different check and what you learned.
 
-Link or cite verification sources where appropriate. A second AI response does not count as independent verification.
+```{r}
+library(tidymodels)
+r2_manual <- 1- sum((actual - rf_predictions)^2) /
+    sum((actual - mean(actual))^2)
+
+round(r2_manual,3)
+rsq_trad(rf_results, truth = actual, estimate = predicted)
+```
+
 
 ## Remaining limitation
 

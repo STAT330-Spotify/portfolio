@@ -23,7 +23,7 @@ We will look at 114,000 individual Spotify music tracks on a dataset found on ka
 library(tidyverse)
 library(ggplot2)
 library(glmnet)
-spotify_data <- read_csv("../spotify_data.csv")
+spotify_data <- read_csv("spotify_data.csv")
 
 # document preparation, and fit the baseline.
 spotify_data <- spotify_data |>
@@ -197,8 +197,12 @@ rf_results <- tibble(
   predicted = rf_predictions
 )
 
-rf_results |>
+actual <- test_data$popularity
+
+rf_metrics <- rf_results |>
   metrics(truth = actual, estimate = predicted)
+
+rsq_trad(rf_results, truth = actual, estimate = predicted)
 ```
 
 ```{r}

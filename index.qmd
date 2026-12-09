@@ -218,11 +218,14 @@ save(
   file = "spotify_models.RData"
 )
 ```
+
 Details are in the [AI-use record](ai-use.qmd).
 
 ## What this means
 
 **Answer the research question directly. Distinguish statistical evidence from practical importance, state the most consequential limitations, and suggest one sensible next step. Avoid causal claims unless the study design supports them.**
+
+We originally sought to answer which musical elements had the biggest impact on the popularity of a song. As we undertook our analysis, we found that many of the LINE assumptions were violated, particularly because of the nature of the dataset. Because a song's popularity, the response variable, is bounded between 0-100, our plots showed evidence against assumptions like equal spread and normality of residuals. 
 
 ## Data and code
 

@@ -40,6 +40,9 @@ Paste the exact prompts that shaped the extension. Include the customized extens
 # use actual and rf_results from Random Forest code in the index
 load("spotify_models.RData")
 
+rf_results |>
+  metrics(truth = actual, estimate = predicted)
+
 rmse_manual <- sqrt(mean((actual - rf_predictions)^2))
 round(rmse_manual, 1)
 rf_results[1, ]

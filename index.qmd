@@ -214,6 +214,7 @@ save(
   rf_predictions,
   rf_results,
   actual,
+  rf_metrics,
   file = "spotify_models.RData"
 )
 ```

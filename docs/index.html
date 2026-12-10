@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Ryan Flake, Cole Gwilliam, Brinley Douglas">
-<meta name="dcterms.date" content="2026-12-09">
+<meta name="dcterms.date" content="2026-12-10">
 <meta name="description" content="114,000 tracks on Spotify across 14 prediction variables">
 
 <title>Spotify Popularity Prediction – STAT 330 Portfolio</title>
@@ -2678,7 +2678,7 @@ font-size: 0.88rem;
   <ul class="collapse">
   <li><a href="#lasso" id="toc-lasso" class="nav-link" data-scroll-target="#lasso">1: LASSO</a></li>
   <li><a href="#what-predictors-actually-contribute-to-the-popularity-rating" id="toc-what-predictors-actually-contribute-to-the-popularity-rating" class="nav-link" data-scroll-target="#what-predictors-actually-contribute-to-the-popularity-rating">What predictors actually contribute to the popularity rating?</a></li>
-  <li><a href="#checking-line-assumptions-how-can-we-adjust-to-the-fact-that-we-fail-most-of-our-assumptions.-the-duration-predictor-is-not-linear-our-data-is-not-normal-and-the-variances-are-not-equal." id="toc-checking-line-assumptions-how-can-we-adjust-to-the-fact-that-we-fail-most-of-our-assumptions.-the-duration-predictor-is-not-linear-our-data-is-not-normal-and-the-variances-are-not-equal." class="nav-link" data-scroll-target="#checking-line-assumptions-how-can-we-adjust-to-the-fact-that-we-fail-most-of-our-assumptions.-the-duration-predictor-is-not-linear-our-data-is-not-normal-and-the-variances-are-not-equal.">Checking LINE Assumptions, how can we adjust to the fact that we fail most of our assumptions. The duration predictor is not linear, our data is not normal, and the variances are not equal.</a></li>
+  <li><a href="#checking-line-assumptions" id="toc-checking-line-assumptions" class="nav-link" data-scroll-target="#checking-line-assumptions">2: Checking LINE Assumptions</a></li>
   </ul></li>
   <li><a href="#a-new-direction-with-ai" id="toc-a-new-direction-with-ai" class="nav-link" data-scroll-target="#a-new-direction-with-ai">A new direction with AI</a></li>
   <li><a href="#what-this-means" id="toc-what-this-means" class="nav-link" data-scroll-target="#what-this-means">What this means</a></li>
@@ -2714,7 +2714,7 @@ font-size: 0.88rem;
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 9, 2026</p>
+      <p class="date">December 10, 2026</p>
     </div>
   </div>
   
@@ -3213,8 +3213,9 @@ time_signature5                0.0000000000</code></pre>
 </div>
 </div>
 </section>
-<section id="checking-line-assumptions-how-can-we-adjust-to-the-fact-that-we-fail-most-of-our-assumptions.-the-duration-predictor-is-not-linear-our-data-is-not-normal-and-the-variances-are-not-equal." class="level3">
-<h3 class="anchored" data-anchor-id="checking-line-assumptions-how-can-we-adjust-to-the-fact-that-we-fail-most-of-our-assumptions.-the-duration-predictor-is-not-linear-our-data-is-not-normal-and-the-variances-are-not-equal.">Checking LINE Assumptions, how can we adjust to the fact that we fail most of our assumptions. The duration predictor is not linear, our data is not normal, and the variances are not equal.</h3>
+<section id="checking-line-assumptions" class="level3">
+<h3 class="anchored" data-anchor-id="checking-line-assumptions">2: Checking LINE Assumptions</h3>
+<p><strong>How can we adjust to the fact that we fail most of our assumptions. The duration predictor is not linear, our data is not normal, and the variances are not equal.</strong></p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -3696,7 +3697,6 @@ BP = 22635, df = 116, p-value &lt; 0.00000000000000022</code></pre>
 </section>
 <section id="what-this-means" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-means">What this means</h2>
-<p><strong>Answer the research question directly. Distinguish statistical evidence from practical importance, state the most consequential limitations, and suggest one sensible next step. Avoid causal claims unless the study design supports them.</strong></p>
 <p>We originally sought to answer which musical elements had the biggest impact on the popularity of a song. As we undertook our analysis, we found that our data had a complexing amount of prediction variables, mainly because the dataset had lots of factors within genre and key. Because of this complexity, we pivoted and shifted our project’s goal to accurately predict popularity score. In this endeavor, we also discovered another complexity with the dataset. Because a song’s popularity, the response variable, is bounded between 0-100, our plots to test model assumptions showed evidence against assumptions like equal spread and normality of residuals. We still fit a LASSO regression model to our data and eliminated several of the many variables that we were considering. Using this model we calculated an RMSE as predictions can still be viable with unmet model assumptions.</p>
 <p>Within the AI exploration section, we discovered that a random forest method could work well with the nature of our dataset. We fit a random forest model and compared both the LASSO model and the random forest model’s RMSE. The LASSO model’s RMSE was 19.25 and the random forest model’s RMSE was 17.7, showing that the random forest model did improve prediction accuracy. We acknowledge that a model with an RMSE of 17.7 is still not very practical, especially with the response variable being bounded between 0 and 100. We recommend further work in finding an appropriate model and statistical methods that can improve prediction accuracy as well as decrease model complexity and the amount of predictor variables.</p>
 </section>

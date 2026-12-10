@@ -2599,12 +2599,12 @@ vertical-align: -.125em;
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#starting-point" id="toc-starting-point" class="nav-link active" data-scroll-target="#starting-point">Starting point</a></li>
-  <li><a href="#substantive-prompts" id="toc-substantive-prompts" class="nav-link" data-scroll-target="#substantive-prompts">Substantive prompts</a></li>
-  <li><a href="#my-decisions" id="toc-my-decisions" class="nav-link" data-scroll-target="#my-decisions">My decisions</a></li>
-  <li><a href="#independent-verification" id="toc-independent-verification" class="nav-link" data-scroll-target="#independent-verification">Independent verification</a></li>
-  <li><a href="#remaining-limitation" id="toc-remaining-limitation" class="nav-link" data-scroll-target="#remaining-limitation">Remaining limitation</a></li>
-  <li><a href="#other-ai-use-if-any" id="toc-other-ai-use-if-any" class="nav-link" data-scroll-target="#other-ai-use-if-any">Other AI use, if any</a></li>
+  <li><a href="#starting-point" id="toc-starting-point" class="nav-link active" data-scroll-target="#starting-point">Starting Point</a></li>
+  <li><a href="#substantive-prompts" id="toc-substantive-prompts" class="nav-link" data-scroll-target="#substantive-prompts">Substantive Prompts</a></li>
+  <li><a href="#our-decisions" id="toc-our-decisions" class="nav-link" data-scroll-target="#our-decisions">Our Decisions</a></li>
+  <li><a href="#independent-verification" id="toc-independent-verification" class="nav-link" data-scroll-target="#independent-verification">Independent Verification</a></li>
+  <li><a href="#remaining-limitation" id="toc-remaining-limitation" class="nav-link" data-scroll-target="#remaining-limitation">Remaining Limitation</a></li>
+  <li><a href="#other-ai-use-if-any" id="toc-other-ai-use-if-any" class="nav-link" data-scroll-target="#other-ai-use-if-any">Other AI Use, If Any</a></li>
   </ul>
 </nav>
     </div>
@@ -2641,37 +2641,32 @@ vertical-align: -.125em;
 </header>
 
 
-<p>This page is a work log, not a second report. Short bullets are welcome. It is separate from the final case study and does not count toward the 750 to 1,000 word range.</p>
 <section id="starting-point" class="level2">
-<h2 class="anchored" data-anchor-id="starting-point">Starting point</h2>
+<h2 class="anchored" data-anchor-id="starting-point">Starting Point</h2>
 <p><strong>AI system and date:</strong> ChatGPT 6.1-Sol 12/8/2026</p>
-<p><strong>Before using AI for the required extension, briefly state your question, course-based core model, baseline result, and the specific limitation or opportunity you wanted to address.</strong></p>
 <blockquote class="blockquote">
 <p>Our question is “What effects do various musical elements have on the popularity of a music track on Spotify?”. Our initial model is an additive model for the effects of certain predictors on a track’s popularity score. The predictors are log transformed song duration, key, tempo, whether or not the song is explicit, track genre, and time signature. A limitation that we want to address is that our model violates a lot of the LINE assumptions. We want to find a way to have the model predict well despite that.</p>
 </blockquote>
 </section>
 <section id="substantive-prompts" class="level2">
-<h2 class="anchored" data-anchor-id="substantive-prompts">Substantive prompts</h2>
+<h2 class="anchored" data-anchor-id="substantive-prompts">Substantive Prompts</h2>
 <blockquote class="blockquote">
 <p>we are working on a project for my stat 330 class and one predictor is not linear, our data is not normal, and the variances are not equal. The next step is to use AI to help us do something that we don’t know how to do / didnt learn in class. what are some ideas of what you can help us do to move our spotify prediction project in a new / better direction lets do random forest. Walk me through how random forest works conceptually in clear simple terms, and give me the corresponding code in R.</p>
 </blockquote>
 </section>
-<section id="my-decisions" class="level2">
-<h2 class="anchored" data-anchor-id="my-decisions">My decisions</h2>
+<section id="our-decisions" class="level2">
+<h2 class="anchored" data-anchor-id="our-decisions">Our Decisions</h2>
 <ul>
 <li><strong>Accepted:</strong> We accepted the suggestion to use a random forest, and the reasoning behind it.</li>
 <li><strong>Changed:</strong> We had to adapt the code that was suggested, including what metrics were recorded and reported so that we could better compare it with our LASSO model.</li>
-<li><strong>Rejected or corrected:</strong> It also suggested many other model types, such as decision trees, gradient boosting, and generalized additive models. After further research and understanding of each model, we decided to go with the random forest model and reject the other suggestions.</li>
+<li><strong>Rejected or corrected:</strong> AI also suggested many other model types, such as decision trees, gradient boosting, and generalized additive models. After further research and understanding of each model, we decided to go with the random forest model and reject the other suggestions.</li>
 </ul>
 <p><strong>Connection to the final case study:</strong> The random forest method provided by the extension allows us to better predict the popularity of songs without having to worry about the violated LINE assumptions. As a result, the random forest provides a lower RMSE and MAE. It also provides a higher R^2. All of these provide an improvement on the baseline course-based model we created.</p>
 </section>
 <section id="independent-verification" class="level2">
-<h2 class="anchored" data-anchor-id="independent-verification">Independent verification</h2>
+<h2 class="anchored" data-anchor-id="independent-verification">Independent Verification</h2>
 <blockquote class="blockquote">
 <p>For our independent verification, we will manually calcuate the RMSE and MAE. We will then compare these values to what our random forest model’s predictions give us.</p>
-</blockquote>
-<blockquote class="blockquote">
-<p>For our second verification, we will manually calculate R^2. We will compare the manual R^2 to the metrics that were given from the random forest.</p>
 </blockquote>
 <ol type="1">
 <li><strong>Check and result:</strong></li>
@@ -2731,6 +2726,9 @@ vertical-align: -.125em;
 1 mae     standard        13.8</code></pre>
 </div>
 </div>
+<blockquote class="blockquote">
+<p>For our second verification, we will manually calculate R^2. We will compare the manual R^2 to the metrics that were given from the random forest.</p>
+</blockquote>
 <ol start="2" type="1">
 <li><strong>Check and result:</strong></li>
 </ol>
@@ -2758,12 +2756,12 @@ vertical-align: -.125em;
 </div>
 </section>
 <section id="remaining-limitation" class="level2">
-<h2 class="anchored" data-anchor-id="remaining-limitation">Remaining limitation</h2>
-<p><strong>State one important uncertainty, failure mode, or limitation that remains.</strong> One important limitation that still remains is interpretability. Although using a random forest improves our metrics and helps with the violated assumptions, it is interpreted differently and is not as intuitive. A random forest model does not have coefficients like a LASSO model does, but it does have a metric called variable importance, which ranks each variable in order of importance in the prediction of the popularity of a song.</p>
+<h2 class="anchored" data-anchor-id="remaining-limitation">Remaining Limitation</h2>
+<p>One important limitation that still remains is interpretability. Although using a random forest improves our metrics and helps with the violated assumptions, it is interpreted differently and is not as intuitive. A random forest model does not have coefficients like a LASSO model does, but it does have a metric called variable importance, which ranks each variable in order of importance in the prediction of the popularity of a song.</p>
 </section>
 <section id="other-ai-use-if-any" class="level2">
-<h2 class="anchored" data-anchor-id="other-ai-use-if-any">Other AI use, if any</h2>
-<p><strong>Briefly disclose earlier debugging, proofreading, or other AI assistance. Write “None” if there was no other use.</strong> AI was used to debug code, as well as to better explain certain concepts beyond the scope of class.</p>
+<h2 class="anchored" data-anchor-id="other-ai-use-if-any">Other AI Use, If Any</h2>
+<p>AI was used to debug code, as well as to better explain certain concepts beyond the scope of class.</p>
 
 
 </section>

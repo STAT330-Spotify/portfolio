@@ -4,35 +4,29 @@ description: "A concise record of AI-supported work on this project."
 author: "Ryan Flake, Cole Gwilliam, Brinley Douglas"
 ---
 
-This page is a work log, not a second report. Short bullets are welcome. It is separate from the final case study and does not count toward the 750 to 1,000 word range.
-
-## Starting point
+## Starting Point
 
 **AI system and date:** ChatGPT 6.1-Sol 12/8/2026
 
-**Before using AI for the required extension, briefly state your question, course-based core model, baseline result, and the specific limitation or opportunity you wanted to address.**
-
 > Our question is "What effects do various musical elements have on the popularity of a music track on Spotify?". Our initial model is an additive model for the effects of certain predictors on a track's popularity score. The predictors are log transformed song duration, key, tempo, whether or not the song is explicit, track genre, and time signature. A limitation that we want to address is that our model violates a lot of the LINE assumptions. We want to find a way to have the model predict well despite that. 
 
-## Substantive prompts
+## Substantive Prompts
 
 > we are working on a project for my stat 330 class and one predictor is not linear, our data is not normal, and the variances are not equal. The next step is to use AI to help us do something that we don't know how to do / didnt learn in class. what are some ideas of what you can help us do to move our spotify prediction project in a new / better direction
 > lets do random forest. Walk me through how random forest works conceptually in clear simple terms, and give me the corresponding code in R.
 
-## My decisions
+## Our Decisions
 
 - **Accepted:** We accepted the suggestion to use a random forest, and the reasoning behind it. 
 - **Changed:** We had to adapt the code that was suggested, including what metrics were recorded and reported so that we could better compare it with our LASSO model.
-- **Rejected or corrected:** It also suggested many other model types, such as decision trees, gradient boosting, and generalized additive models. After further research and understanding of each model, we decided to go with the random forest model and reject the other suggestions. 
+- **Rejected or corrected:** AI also suggested many other model types, such as decision trees, gradient boosting, and generalized additive models. After further research and understanding of each model, we decided to go with the random forest model and reject the other suggestions. 
 
 **Connection to the final case study:** 
 The random forest method provided by the extension allows us to better predict the popularity of songs without having to worry about the violated LINE assumptions. As a result, the random forest provides a lower RMSE and MAE. It also provides a higher R^2. All of these provide an improvement on the baseline course-based model we created.  
 
-## Independent verification
+## Independent Verification
 
 > For our independent verification, we will manually calcuate the RMSE and MAE. We will then compare these values to what our random forest model's predictions give us.
-
-> For our second verification, we will manually calculate R^2. We will compare the manual R^2 to the metrics that were given from the random forest. 
 
 1. **Check and result:** 
 ```{r}
@@ -53,8 +47,9 @@ rf_metrics[3, ]
 
 ```
 
-2. **Check and result:**
+> For our second verification, we will manually calculate R^2. We will compare the manual R^2 to the metrics that were given from the random forest. 
 
+2. **Check and result:**
 ```{r}
 r2_manual <- 1- sum((actual - rf_predictions)^2) /
     sum((actual - mean(actual))^2)
@@ -64,12 +59,10 @@ rsq_trad(rf_results, truth = actual, estimate = predicted)
 ```
 
 
-## Remaining limitation
+## Remaining Limitation
 
-**State one important uncertainty, failure mode, or limitation that remains.**
 One important limitation that still remains is interpretability. Although using a random forest improves our metrics and helps with the violated assumptions, it is interpreted differently and is not as intuitive. A random forest model does not have coefficients like a LASSO model does, but it does have a metric called variable importance, which ranks each variable in order of importance in the prediction of the popularity of a song. 
 
-## Other AI use, if any
+## Other AI Use, If Any
 
-**Briefly disclose earlier debugging, proofreading, or other AI assistance. Write “None” if there was no other use.**
 AI was used to debug code, as well as to better explain certain concepts beyond the scope of class. 

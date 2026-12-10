@@ -6,17 +6,17 @@ date: last-modified
 description: "114,000 tracks on Spotify across 14 prediction variables"
 ---
 
-**Narrative word count:** TBD
+**Narrative word count:** 812
 
-## The question
+## The Question
 
 Why are some songs listened to by millions of people while some never make it out of someone's basement? We hope to discover what effects various musical elements have on the popularity of a music track on Spotify, by looking at the level of popularity across the duration of the song, the key, the tempo, the genre, the time signature, and whether or not it is explicit. 
 We believe that this analysis will help music producers make better business decisions, as well as well-known and aspiring artists to produce more popular songs. 
 We will look at 114,000 individual Spotify music tracks on a dataset found on kaggle at https://doi.org/10.34740/kaggle/dsv/4372070. It is necessary to note that the exact process at which songs were given a popularity score is based on an algorithm not clearly defined, but involves the total number of plays and how recent those plays are. We are not sure exactly how the scores were produced or if they are 100% accurate, but we will work as if they are.
 
-## What the baseline shows
+## What The Baseline Shows
 
-**Our Baseline model is a linear model with predictors being `duration_s`, `explicit`, `key`, `tempo`, `track_genre`, and `time_signature`**
+Our Baseline model is a linear model with predictors being duration_s, explicit, key, tempo, track_genre, and time_signature
 
 ```{r}
 # Load packages and data
@@ -47,12 +47,12 @@ summary(baseline_mod)
 ```
 
 
-## Going beyond the baseline
+## Going Beyond The Baseline
 
 ### 1: LASSO
-### What predictors actually contribute to the popularity rating?
+**What predictors actually contribute to the popularity rating?**
 
-**Because there are so many predictors and factors in our model, we will use LASSO in determining which model will be most useful in prediction of popularity while still being simple and interpretable.**
+Because there are so many predictors and factors in our model, we will use LASSO in determining which model will be most useful in prediction of popularity while still being simple and interpretable.
 
 ```{r}
 spotify_x <- model.matrix(popularity ~ duration_s + explicit + key + tempo + track_genre + time_signature, data = spotify_data)[,-1]
@@ -73,7 +73,9 @@ lasso_coeffs
 ```
 
 ### 2: Checking LINE Assumptions
-**How can we adjust to the fact that we fail most of our assumptions. The duration predictor is not linear, our data is not normal, and the variances are not equal.**
+**How can we adjust to the fact that we fail most of our assumptions?**
+
+Based on the plots and associated tests we identified that our residuals are not normal and our variances are not equal, creating need for further adjustments to our model to provide more accurate predictions. 
 
 ```{r}
 selected_vars <- rownames(lasso_coeffs)[
@@ -142,9 +144,11 @@ car::avPlot(mod_log, variable = "log(duration_s)")
 plot(mod_log, which = 1)
 ```
 
-## A new direction with AI
+## A New Direction With AI
 
-**Based on the analysis that we have already completed, we wanted to find a way that would allow us to predict the popularity score of a song well even when we are not meeting many of the assumptions that we have discussed in class. For example, our data is not normally distributed, and the spread of the residuals are not equal. After discussing with AI and looking at several options including Decision Trees, Gradient Boosting, and Generalized Additive Models, we decided to move forward with modeling our data using Random Forest Regression. Random Forest Regression does not require normally distributed data or equal variance. It works similarly to cross validation where it splits our data into training and testing data, but the way it trains the model is different. It splits the data into different groups using natural splits in the predictors. It keeps splitting into smaller and smaller groups until it meets the specified critierion. It builds hundreds of trees like this and then combines their predictions. Using a random forest we hope to improve our predictive accuracy and adapt around the violated assumptions with linear regression.**
+Based on the analysis that we have already completed, we wanted to find a way that would allow us to predict the popularity score of a song well even when we are not meeting many of the assumptions that we have discussed in class. For example, our data is not normally distributed, and the spread of the residuals are not equal. After discussing with AI and looking at several options including Decision Trees, Gradient Boosting, and Generalized Additive Models, we decided to move forward with modeling our data using Random Forest Regression. 
+
+Random Forest Regression does not require normally distributed data or equal variance. It works similarly to cross validation where it splits our data into training and testing data, but the way it trains the model is different. It splits the data into different groups using natural splits in the predictors. It keeps splitting into smaller and smaller groups until it meets the specified critierion. It builds hundreds of trees like this and then combines their predictions. Using a random forest we hope to improve our predictive accuracy and adapt around the violated assumptions with linear regression.
 
 ```{r}
 #prepare the data 
@@ -230,16 +234,16 @@ save(
 
 Details are in the [AI-use record](ai-use.qmd).
 
-## What this means
+## What This Means
+
 We originally sought to answer which musical elements had the biggest impact on the popularity of a song. As we undertook our analysis, we found that our data had a complexing amount of prediction variables, mainly because the dataset had lots of factors within genre and key. Because of this complexity, we pivoted and shifted our project's goal to accurately predict popularity score. In this endeavor, we also discovered another complexity with the dataset. Because the response variable, the song's popularity, is bounded between 0-100, our plots and associated tests for model assumptions showed evidence against assumptions like equal variance and normality of residuals. We still fit a LASSO regression model to our data, which eliminated several of the many variables that we were considering. Using this model we calculated an RMSE, as predictions can still be viable with unmet model assumptions.
 
 Within the AI exploration section, we discovered that a random forest method could work well with the nature of our dataset. We fit a random forest model and compared both the LASSO model and the random forest model's RMSE. The LASSO model's RMSE was 19.25 and the random forest model's RMSE was 17.7, showing that the random forest model did improve prediction accuracy. We acknowledge that a model with an RMSE of 17.7 is still not very practical, especially with the response variable being bounded between 0 and 100. 
 
 When looking at which variables seem to most affect song popularity, we found from the random forest model that track_genre had the highest importance value (219.71). This value means that randomly shuffling our track_genres would increase the MSE the most. Looking at the LASSO model, we report that most of the track_genre coefficients  were statistically significant. However, we acknowledge that the p-values for these coefficients may be unstable due to the violation of model assumptions. We recommend further work in finding an appropriate model and statistical methods that can improve prediction accuracy as well as decrease model complexity and the amount of predictor variables.
 
-## Data and code
+## Data and Code
 
 - **Data:** https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset
 - **Repository:** https://github.com/STAT330-Spotify/portfolio
 - [AI-use record](ai-use.qmd)
-- **Other sources:**

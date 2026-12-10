@@ -2600,17 +2600,16 @@ vertical-align: -.125em;
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#the-question" id="toc-the-question" class="nav-link active" data-scroll-target="#the-question">The question</a></li>
-  <li><a href="#what-the-baseline-shows" id="toc-what-the-baseline-shows" class="nav-link" data-scroll-target="#what-the-baseline-shows">What the baseline shows</a></li>
-  <li><a href="#going-beyond-the-baseline" id="toc-going-beyond-the-baseline" class="nav-link" data-scroll-target="#going-beyond-the-baseline">Going beyond the baseline</a>
+  <li><a href="#the-question" id="toc-the-question" class="nav-link active" data-scroll-target="#the-question">The Question</a></li>
+  <li><a href="#what-the-baseline-shows" id="toc-what-the-baseline-shows" class="nav-link" data-scroll-target="#what-the-baseline-shows">What The Baseline Shows</a></li>
+  <li><a href="#going-beyond-the-baseline" id="toc-going-beyond-the-baseline" class="nav-link" data-scroll-target="#going-beyond-the-baseline">Going Beyond The Baseline</a>
   <ul class="collapse">
   <li><a href="#lasso" id="toc-lasso" class="nav-link" data-scroll-target="#lasso">1: LASSO</a></li>
-  <li><a href="#what-predictors-actually-contribute-to-the-popularity-rating" id="toc-what-predictors-actually-contribute-to-the-popularity-rating" class="nav-link" data-scroll-target="#what-predictors-actually-contribute-to-the-popularity-rating">What predictors actually contribute to the popularity rating?</a></li>
   <li><a href="#checking-line-assumptions" id="toc-checking-line-assumptions" class="nav-link" data-scroll-target="#checking-line-assumptions">2: Checking LINE Assumptions</a></li>
   </ul></li>
-  <li><a href="#a-new-direction-with-ai" id="toc-a-new-direction-with-ai" class="nav-link" data-scroll-target="#a-new-direction-with-ai">A new direction with AI</a></li>
-  <li><a href="#what-this-means" id="toc-what-this-means" class="nav-link" data-scroll-target="#what-this-means">What this means</a></li>
-  <li><a href="#data-and-code" id="toc-data-and-code" class="nav-link" data-scroll-target="#data-and-code">Data and code</a></li>
+  <li><a href="#a-new-direction-with-ai" id="toc-a-new-direction-with-ai" class="nav-link" data-scroll-target="#a-new-direction-with-ai">A New Direction With AI</a></li>
+  <li><a href="#what-this-means" id="toc-what-this-means" class="nav-link" data-scroll-target="#what-this-means">What This Means</a></li>
+  <li><a href="#data-and-code" id="toc-data-and-code" class="nav-link" data-scroll-target="#data-and-code">Data and Code</a></li>
   </ul>
 </nav>
     </div>
@@ -2654,14 +2653,14 @@ vertical-align: -.125em;
 </header>
 
 
-<p><strong>Narrative word count:</strong> TBD</p>
+<p><strong>Narrative word count:</strong> 812</p>
 <section id="the-question" class="level2">
-<h2 class="anchored" data-anchor-id="the-question">The question</h2>
+<h2 class="anchored" data-anchor-id="the-question">The Question</h2>
 <p>Why are some songs listened to by millions of people while some never make it out of someone’s basement? We hope to discover what effects various musical elements have on the popularity of a music track on Spotify, by looking at the level of popularity across the duration of the song, the key, the tempo, the genre, the time signature, and whether or not it is explicit. We believe that this analysis will help music producers make better business decisions, as well as well-known and aspiring artists to produce more popular songs. We will look at 114,000 individual Spotify music tracks on a dataset found on kaggle at https://doi.org/10.34740/kaggle/dsv/4372070. It is necessary to note that the exact process at which songs were given a popularity score is based on an algorithm not clearly defined, but involves the total number of plays and how recent those plays are. We are not sure exactly how the scores were produced or if they are 100% accurate, but we will work as if they are.</p>
 </section>
 <section id="what-the-baseline-shows" class="level2">
-<h2 class="anchored" data-anchor-id="what-the-baseline-shows">What the baseline shows</h2>
-<p><strong>Our Baseline model is a linear model with predictors being <code>duration_s</code>, <code>explicit</code>, <code>key</code>, <code>tempo</code>, <code>track_genre</code>, and <code>time_signature</code></strong></p>
+<h2 class="anchored" data-anchor-id="what-the-baseline-shows">What The Baseline Shows</h2>
+<p>Our Baseline model is a linear model with predictors being duration_s, explicit, key, tempo, track_genre, and time_signature</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -2978,13 +2977,11 @@ F-statistic: 299.7 on 131 and 113868 DF,  p-value: &lt; 0.00000000000000022</cod
 </div>
 </section>
 <section id="going-beyond-the-baseline" class="level2">
-<h2 class="anchored" data-anchor-id="going-beyond-the-baseline">Going beyond the baseline</h2>
+<h2 class="anchored" data-anchor-id="going-beyond-the-baseline">Going Beyond The Baseline</h2>
 <section id="lasso" class="level3">
 <h3 class="anchored" data-anchor-id="lasso">1: LASSO</h3>
-</section>
-<section id="what-predictors-actually-contribute-to-the-popularity-rating" class="level3">
-<h3 class="anchored" data-anchor-id="what-predictors-actually-contribute-to-the-popularity-rating">What predictors actually contribute to the popularity rating?</h3>
-<p><strong>Because there are so many predictors and factors in our model, we will use LASSO in determining which model will be most useful in prediction of popularity while still being simple and interpretable.</strong></p>
+<p><strong>What predictors actually contribute to the popularity rating?</strong></p>
+<p>Because there are so many predictors and factors in our model, we will use LASSO in determining which model will be most useful in prediction of popularity while still being simple and interpretable.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -3143,7 +3140,8 @@ time_signature5                0.0000000000</code></pre>
 </section>
 <section id="checking-line-assumptions" class="level3">
 <h3 class="anchored" data-anchor-id="checking-line-assumptions">2: Checking LINE Assumptions</h3>
-<p><strong>How can we adjust to the fact that we fail most of our assumptions. The duration predictor is not linear, our data is not normal, and the variances are not equal.</strong></p>
+<p><strong>How can we adjust to the fact that we fail most of our assumptions?</strong></p>
+<p>Based on the plots and associated tests we identified that our residuals are not normal and our variances are not equal, creating need for further adjustments to our model to provide more accurate predictions.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -3523,8 +3521,9 @@ BP = 22635, df = 116, p-value &lt; 0.00000000000000022</code></pre>
 </section>
 </section>
 <section id="a-new-direction-with-ai" class="level2">
-<h2 class="anchored" data-anchor-id="a-new-direction-with-ai">A new direction with AI</h2>
-<p><strong>Based on the analysis that we have already completed, we wanted to find a way that would allow us to predict the popularity score of a song well even when we are not meeting many of the assumptions that we have discussed in class. For example, our data is not normally distributed, and the spread of the residuals are not equal. After discussing with AI and looking at several options including Decision Trees, Gradient Boosting, and Generalized Additive Models, we decided to move forward with modeling our data using Random Forest Regression. Random Forest Regression does not require normally distributed data or equal variance. It works similarly to cross validation where it splits our data into training and testing data, but the way it trains the model is different. It splits the data into different groups using natural splits in the predictors. It keeps splitting into smaller and smaller groups until it meets the specified critierion. It builds hundreds of trees like this and then combines their predictions. Using a random forest we hope to improve our predictive accuracy and adapt around the violated assumptions with linear regression.</strong></p>
+<h2 class="anchored" data-anchor-id="a-new-direction-with-ai">A New Direction With AI</h2>
+<p>Based on the analysis that we have already completed, we wanted to find a way that would allow us to predict the popularity score of a song well even when we are not meeting many of the assumptions that we have discussed in class. For example, our data is not normally distributed, and the spread of the residuals are not equal. After discussing with AI and looking at several options including Decision Trees, Gradient Boosting, and Generalized Additive Models, we decided to move forward with modeling our data using Random Forest Regression.</p>
+<p>Random Forest Regression does not require normally distributed data or equal variance. It works similarly to cross validation where it splits our data into training and testing data, but the way it trains the model is different. It splits the data into different groups using natural splits in the predictors. It keeps splitting into smaller and smaller groups until it meets the specified critierion. It builds hundreds of trees like this and then combines their predictions. Using a random forest we hope to improve our predictive accuracy and adapt around the violated assumptions with linear regression.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -3568,7 +3567,7 @@ BP = 22635, df = 116, p-value &lt; 0.00000000000000022</code></pre>
 <span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>Growing trees.. Progress: 66%. Estimated remaining time: 16 seconds.</code></pre>
+<pre><code>Growing trees.. Progress: 57%. Estimated remaining time: 23 seconds.</code></pre>
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
@@ -3643,19 +3642,17 @@ time_signature
 <p>Details are in the <a href="./ai-use.html">AI-use record</a>.</p>
 </section>
 <section id="what-this-means" class="level2">
-<h2 class="anchored" data-anchor-id="what-this-means">What this means</h2>
-<p><strong>Answer the research question directly. Distinguish statistical evidence from practical importance, state the most consequential limitations, and suggest one sensible next step. Avoid causal claims unless the study design supports them.</strong></p>
+<h2 class="anchored" data-anchor-id="what-this-means">What This Means</h2>
 <p>We originally sought to answer which musical elements had the biggest impact on the popularity of a song. As we undertook our analysis, we found that our data had a complexing amount of prediction variables, mainly because the dataset had lots of factors within genre and key. Because of this complexity, we pivoted and shifted our project’s goal to accurately predict popularity score. In this endeavor, we also discovered another complexity with the dataset. Because the response variable, the song’s popularity, is bounded between 0-100, our plots and associated tests for model assumptions showed evidence against assumptions like equal variance and normality of residuals. We still fit a LASSO regression model to our data, which eliminated several of the many variables that we were considering. Using this model we calculated an RMSE, as predictions can still be viable with unmet model assumptions.</p>
 <p>Within the AI exploration section, we discovered that a random forest method could work well with the nature of our dataset. We fit a random forest model and compared both the LASSO model and the random forest model’s RMSE. The LASSO model’s RMSE was 19.25 and the random forest model’s RMSE was 17.7, showing that the random forest model did improve prediction accuracy. We acknowledge that a model with an RMSE of 17.7 is still not very practical, especially with the response variable being bounded between 0 and 100.</p>
 <p>When looking at which variables seem to most affect song popularity, we found from the random forest model that track_genre had the highest importance value (219.71). This value means that randomly shuffling our track_genres would increase the MSE the most. Looking at the LASSO model, we report that most of the track_genre coefficients were statistically significant. However, we acknowledge that the p-values for these coefficients may be unstable due to the violation of model assumptions. We recommend further work in finding an appropriate model and statistical methods that can improve prediction accuracy as well as decrease model complexity and the amount of predictor variables.</p>
 </section>
 <section id="data-and-code" class="level2">
-<h2 class="anchored" data-anchor-id="data-and-code">Data and code</h2>
+<h2 class="anchored" data-anchor-id="data-and-code">Data and Code</h2>
 <ul>
 <li><strong>Data:</strong> https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset</li>
 <li><strong>Repository:</strong> https://github.com/STAT330-Spotify/portfolio</li>
 <li><a href="./ai-use.html">AI-use record</a></li>
-<li><strong>Other sources:</strong></li>
 </ul>
 
 

@@ -22,8 +22,8 @@ This page is a work log, not a second report. Short bullets are welcome. It is s
 ## My decisions
 
 - **Accepted:** We accepted the suggestion to use a random forest, and the reasoning behind it. 
-- **Changed:** We had to adapt the code that was suggested, including the number of trees and using R^2 traditional instead of correlation squared. 
-- **Rejected or corrected:** It also suggested many other model types to address the violated assumptions that we decided to reject. 
+- **Changed:** We had to adapt the code that was suggested, including what metrics were recorded and reported so that we could better compare it with our LASSO model.
+- **Rejected or corrected:** It also suggested many other model types, such as decision trees, gradient boosting, and generalized additive models. After further research and understanding of each model, we decided to go with the random forest model and reject the other suggestions. 
 
 **Connection to the final case study:** 
 The random forest method provided by the extension allows us to better predict the popularity of songs without having to worry about the violated LINE assumptions. As a result, the random forest provides a lower RMSE and MAE. It also provides a higher R^2. All of these provide an improvement on the baseline course-based model we created.  
@@ -67,7 +67,7 @@ rsq_trad(rf_results, truth = actual, estimate = predicted)
 ## Remaining limitation
 
 **State one important uncertainty, failure mode, or limitation that remains.**
-One important limitation that still remains is interpretability. Although using a random forest improves our metrics and helps with the violated assumptions, it is much less interpretable. The direction and size of each predictor's effect on popularity is not clearly described. 
+One important limitation that still remains is interpretability. Although using a random forest improves our metrics and helps with the violated assumptions, it is interpreted differently and is not as intuitive. A random forest model does not have coefficients like a LASSO model does, but it does have a metric called variable importance, which ranks each variable in order of importance in the prediction of the popularity of a song. 
 
 ## Other AI use, if any
 
